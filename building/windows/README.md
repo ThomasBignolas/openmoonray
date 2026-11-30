@@ -1,5 +1,10 @@
 # Native Windows port (in progress)
 
+The [MoonRay Crypto Blender add-on](blender/README.md) renders technical per-ID
+passes directly from Blender meshes. Its full ZIP bundles the isolated Windows
+runtime and works without Houdini. See its guide for supported geometry and
+the current limits on materials, motion blur and depth of field.
+
 The [native classroom Arras kit](classroom/README.md) now includes Windows
 node/router executables, bounded worker launchers and isolated Houdini client
 preferences. Two local native nodes pass scalar/vector image merging, geometry

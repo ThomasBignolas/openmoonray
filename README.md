@@ -31,6 +31,9 @@ see the [Windows build, test, and runtime packaging guide](building/windows/READ
 For the installed Houdini 21.0.729 integration and editable Solaris demo,
 see the [Houdini quick start](building/windows/houdini/README.md).
 
+For the Windows Blender add-on focused on Cryptomatte, per-ID depth, position,
+normal and UV passes, see [MoonRay Crypto for Blender](building/windows/blender/README.md).
+
 
 
 ### Developer Quick Start

@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "blender": "5.2.0 LTS",
+  "platform": "Windows x64 / AVX2 / CPU",
+  "functional_cases": [
+    "opaque",
+    "constant opacity",
+    "depth only / odd slot count",
+    "authored references",
+    "orthographic / shift / pixel aspect / reflection / modifiers / instances / visibility",
+    "animation",
+    "overwrite protection",
+    "cancellation",
+    "unsupported opacity",
+    "missing references"
+  ],
+  "pixel_checks": [
+    "Murmur test vectors",
+    "metadata / manifests",
+    "lossless original channels / ID bits",
+    "depth / coverage association",
+    "transparent multi-ID fragments",
+    "P / N / UV numeric values",
+    "authored reference values",
+    "depth-only odd slot count",
+    "visibility / instances / modifiers / mirrored geometry",
+    "animation",
+    "Blender Render Result preview"
+  ],
+  "ui_checks": [
+    "bundled runtime discovery",
+    "asynchronous render button",
+    "temporary scene cleanup",
+    "original scene preserved",
+    "preview retained",
+    "intermediates cleaned",
+    "normal render engine / F12 equivalent",
+    "worker cancellation"
+  ],
+  "numeric_test_renders": 7,
+  "logical_cpus_used": 4,
+  "peak_commit_gb": 2.611,
+  "suite_seconds": 17.03,
+  "demo_resolution": [
+    384,
+    256
+  ],
+  "demo_seconds": 5.0,
+  "demo_peak_commit_gb": 2.704,
+  "full_zip": {
+    "passed": true,
+    "bytes": 324671632,
+    "sha256": "481ef12234c2b7e59e689834ee64cf68f33ae3ad6277835a2601268cc0e7cc9e",
+    "files": 3497,
+    "bundled_runtime": true
+  },
+  "addon_zip": {
+    "passed": true,
+    "bytes": 44183,
+    "sha256": "560c7dd6480e92489d40ba10e42143dd7f8569156870d1ec0130d53709aab454",
+    "files": 11,
+    "bundled_runtime": false
+  },
+  "limits": [
+    "Small scene validation; no full production shot",
+    "Blender 5.2 tested; 4.5 minimum API declaration unvalidated",
+    "CPU only; no rendered viewport, motion blur, depth of field or glass paths",
+    "Opaque geometry or constant alpha; no shader / textured-alpha translation",
+    "Mesh-convertible geometry only; no volumes, hair or point clouds",
+    "Flat per-ID EXR, not Deep EXR; no compositor extractor included"
+  ]
+}

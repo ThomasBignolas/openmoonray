@@ -1,0 +1,13 @@
+MoonRay Crypto for Blender, version 0.1.0
+
+Add-on Python files marked GPL-3.0-or-later are distributed under that license.
+See LICENSE-GPL-3.0.txt.
+
+run_bounded.py is copied without modification from the OpenMoonRay Windows
+workstation integration, building/windows/houdini/run_bounded.py, distributed
+under the repository's Apache License 2.0. See LICENSE-Apache-2.0.txt.
+
+The optional native MoonRay runtime is a separate process. It retains the
+OpenMoonRay and third-party component licenses under runtime/licenses.
+Blender itself is not included. This is a community integration, not an
+official DreamWorks or Blender Foundation add-on.
