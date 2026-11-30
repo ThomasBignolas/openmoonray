@@ -28,7 +28,7 @@ def main():
             files.extend((p, 'moonray_crypto/runtime/'+p.relative_to(runtime).as_posix())
                 for p in sorted((runtime/directory).rglob('*')) if p.is_file() and
                 '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pdb','.lib'))
-    manifest = dict(version='0.1.0', platform='windows-x64', cpu='AVX2', bundled_runtime=bool(args.runtime), files=[])
+    manifest = dict(version='0.2.0', platform='windows-x64', cpu='AVX2', bundled_runtime=bool(args.runtime), files=[])
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(args.output,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
         for source,relative in files:

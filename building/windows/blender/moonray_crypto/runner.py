@@ -68,7 +68,11 @@ def render(engine, scene, depsgraph):
     folder.mkdir(parents=True)
     engine.update_stats('MoonRay Crypto', 'Exporting evaluated geometry')
     engine.update_progress(.02)
-    info = export(scene, depsgraph, folder, props, engine.test_break)
+    from .motion import capture
+    motion = capture(engine, depsgraph, props.motion_blur, props.shutter, props.shutter_position)
+    scene = depsgraph.scene_eval
+    props = scene.moonray_crypto
+    info = export(scene, depsgraph, folder, props, engine.test_break, motion=motion)
     threads = min(max(1, props.threads), max(1, (os.cpu_count() or 2) - 1))
     here = Path(__file__).resolve().parent
     command = [str(runtime/'python/python.exe'), str(here/'run_bounded.py'),
@@ -120,9 +124,19 @@ def render(engine, scene, depsgraph):
             _completed_jobs[scene.name] = dict(preview=str(folder/'flat-preview.exr'), output=str(target))
         if not props.keep_intermediates:
             # Only remove known scratch files from this newly created job.
-            for name in ('scene.rdla', 'raw.exr', 'preview.exr', 'blender-preview.exr', 'discard_beauty.exr',
-                         'retain_0.exr', 'retain_1.exr', 'retain_2.exr', 'retain_3.exr'):
+            for name in ('scene.rdla', 'raw.exr', 'preview.exr', 'blender-preview.exr', 'discard_beauty.exr', 'aperture.pgm'):
                 (folder/name).unlink(missing_ok=True)
+            for path in folder.glob('retain_*.exr'):
+                path.unlink()
+            textures = (folder/'textures').resolve()
+            if textures.parent != folder.resolve():
+                raise RuntimeError('Texture scratch directory escaped its job folder.')
+            if textures.is_dir():
+                # Never follow links or remove external texture sources.
+                for path in textures.iterdir():
+                    if path.resolve().parent == textures and path.is_file():
+                        path.unlink()
+                textures.rmdir()
         return info
     finally:
         if process and process.poll() is None:

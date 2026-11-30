@@ -179,7 +179,7 @@ bpy.context.view_layer.update()
 try:
     export(scene, bpy.context.evaluated_depsgraph_get(), reject, props)
 except ValueError as error:
-    assert 'opacity is not supported' in str(error), error
+    assert 'Constant Opacity cannot read linked Alpha' in str(error), error
 else:
     raise AssertionError('Textured opacity was silently ignored')
 props.opacity_mode = 'OPAQUE'

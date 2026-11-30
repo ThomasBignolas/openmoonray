@@ -1,4 +1,4 @@
-MoonRay Crypto for Blender, version 0.1.0
+MoonRay Crypto for Blender, version 0.2.0
 
 Add-on Python files marked GPL-3.0-or-later are distributed under that license.
 See LICENSE-GPL-3.0.txt.

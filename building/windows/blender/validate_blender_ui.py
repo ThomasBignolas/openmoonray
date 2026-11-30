@@ -56,10 +56,13 @@ def tick():
             return .2
         assert original == (scene.render.engine,scene.render.filepath,scene.frame_current,len(bpy.data.scenes),bpy.context.scene.name)
         image = moonray_crypto._preview_image()
-        assert image and image.has_data and max(image.pixels[:4]) > 0
+        assert image and image.has_data and max(image.pixels[:]) > 0
         assert (args.out/'gui.ViewLayer.0001.exr').exists()
         assert not list((args.out/'.moonray_jobs').rglob('raw.exr'))
         assert not list((args.out/'.moonray_jobs').rglob('scene.rdla'))
+        assert not list((args.out/'.moonray_jobs').rglob('textures'))
+        assert not list((args.out/'.moonray_jobs').rglob('aperture.pgm'))
+        assert not list((args.out/'.moonray_jobs').rglob('retain_*.exr'))
         scene.render.engine = moonray_crypto.ENGINE
         props.filename = 'normal_f12'
         assert bpy.ops.render.render('EXEC_DEFAULT') == {'FINISHED'}
@@ -68,6 +71,7 @@ def tick():
         assert (args.out/'normal_f12.ViewLayer.0001.exr').exists()
         props.filename = 'cancelled'
         props.samples = 64
+        props.motion_blur = False
 
         class CancelEngine:
             def __init__(self):

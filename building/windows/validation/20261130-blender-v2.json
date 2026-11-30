@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "version": "0.2.0",
+  "blender": "5.2.0 LTS",
+  "platform": "Windows x64 / AVX2 / NVIDIA RTX 5060 Ti",
+  "modes": [
+    "CPU vectorized",
+    "CPU scalar for optical crypto",
+    "XPU with actual GPU intersection usage"
+  ],
+  "functional_cases": [
+    "opaque",
+    "constant opacity",
+    "depth only / odd slot count",
+    "authored references",
+    "orthographic / shift / pixel aspect / reflection / modifiers / instances / visibility",
+    "animation",
+    "overwrite protection",
+    "cancellation",
+    "unsupported opacity",
+    "missing references"
+  ],
+  "pixel_checks": [
+    "Murmur test vectors",
+    "metadata / manifests",
+    "lossless original channels / ID bits",
+    "depth / coverage association",
+    "transparent multi-ID fragments",
+    "P / N / UV numeric values",
+    "authored reference values",
+    "depth-only odd slot count",
+    "visibility / instances / modifiers / mirrored geometry",
+    "animation",
+    "Blender Render Result preview"
+  ],
+  "feature_renders": [
+    "sharp",
+    "dof",
+    "anamorphic",
+    "object_motion",
+    "camera_motion",
+    "deformation_motion",
+    "xpu",
+    "generated_alpha",
+    "mapped_alpha",
+    "packed_alpha",
+    "color_alpha",
+    "transparent_mix",
+    "udim_alpha",
+    "udim_color",
+    "sequence_alpha",
+    "sequence_alpha",
+    "sequence_color",
+    "sequence_color",
+    "glass",
+    "glass_depth_only",
+    "reflection",
+    "reflection_surface",
+    "normal_reflection"
+  ],
+  "feature_pixel_checks": [
+    "DOF coverage spread",
+    "anamorphic aperture",
+    "object / camera / deformation blur",
+    "depth and coverage association with camera effects",
+    "XPU coverage and actual GPU utilization",
+    "generated / packed / mapped / UDIM / sequence alpha",
+    "Blender color-to-alpha conversion",
+    "transparent shader mix",
+    "native glass / reflected hit IDs",
+    "per-path depth association / metadata",
+    "depth-only optical passes",
+    "material optical role override",
+    "normal map changes reflected ray hit"
+  ],
+  "feature_pixel_metrics": {
+    "sharp": {
+      "total": 455.328125,
+      "x": 63.49819841460485,
+      "y": 47.50149274218455,
+      "vx": 38.13675424373793,
+      "vy": 38.13428451548385,
+      "partial": 180
+    },
+    "dof": {
+      "total": 454.109375,
+      "x": 63.511062175274404,
+      "y": 47.51140625537625,
+      "vx": 39.66507908717789,
+      "vy": 39.61194538851263,
+      "partial": 449
+    },
+    "anamorphic": {
+      "total": 455.4375,
+      "x": 63.50449430492658,
+      "y": 47.5102236860162,
+      "vx": 38.51305102394862,
+      "vy": 39.41834614181305,
+      "partial": 344
+    },
+    "object_motion": {
+      "total": 455.703125,
+      "x": 63.463226470084,
+      "y": 47.48575347162695,
+      "vx": 236.80945689659444,
+      "vy": 38.0296015966899,
+      "partial": 1581
+    },
+    "camera_motion": {
+      "total": 455.3125,
+      "x": 63.500137268359644,
+      "y": 47.50178448867536,
+      "vx": 38.13146875260554,
+      "vy": 38.132014660486924,
+      "partial": 179
+    },
+    "deformation_motion": {
+      "total": 456.765625,
+      "x": 81.31662846782746,
+      "y": 47.05627202134574,
+      "vx": 88.75296024704242,
+      "vy": 38.177348630824284,
+      "partial": 1049
+    },
+    "xpu": {
+      "total": 455.3125,
+      "x": 63.500137268359644,
+      "y": 47.50178448867536,
+      "vx": 38.13146875260554,
+      "vy": 38.132014660486924,
+      "partial": 179
+    }
+  },
+  "ui_checks": [
+    "bundled runtime discovery",
+    "asynchronous render button",
+    "temporary scene cleanup",
+    "original scene preserved",
+    "preview retained",
+    "intermediates cleaned",
+    "normal render engine / F12 equivalent",
+    "worker cancellation"
+  ],
+  "numeric_renders": 30,
+  "resources": {
+    "regression": {
+      "logical_cpus_used": 4,
+      "peak_commit_gb": 2.639,
+      "seconds": 17.03,
+      "returncode": 0
+    },
+    "features-final": {
+      "logical_cpus_used": 4,
+      "peak_commit_gb": 3.13,
+      "seconds": 58.06,
+      "returncode": 0
+    },
+    "demo": {
+      "logical_cpus_used": 4,
+      "peak_commit_gb": 2.825,
+      "seconds": 10.02,
+      "returncode": 0
+    },
+    "ui": {
+      "logical_cpus_used": 4,
+      "peak_commit_gb": 3.527,
+      "seconds": 23.03,
+      "returncode": 0
+    }
+  },
+  "full_zip": {
+    "passed": true,
+    "bytes": 324688040,
+    "sha256": "0d8716c73d1e88f4646d4ba0897bd6ce8c1968026683d26a7eab8a19c1a57ea8",
+    "files": 3500,
+    "bundled_runtime": true
+  },
+  "addon_zip": {
+    "passed": true,
+    "bytes": 60601,
+    "sha256": "08cf8bc03f54887c9d06e473c0659f102cb17f65ffd54653f7fdd47ead5bc411",
+    "files": 14,
+    "bundled_runtime": false
+  },
+  "limits": [
+    "Small scenes validated; no full production shot or cross-renderer pixel parity",
+    "Blender 5.2 tested; declared Blender 4.5 minimum unvalidated",
+    "Reflected/refracted crypto requires native scalar CPU, not XPU",
+    "Two motion endpoints; stable mesh topology/instances required",
+    "Supported material subset; no arbitrary procedural shading, height Bump, shader displacement or volumes",
+    "Normal maps steer optical rays; native CryptoN remains the pre-material mesh shading normal",
+    "No LensSim/custom OSL/panoramic cameras, border, stereo, hair/point clouds or rendered viewport",
+    "Flat per-ID EXR, not Deep EXR; no standalone desktop application or compositor extractor"
+  ]
+}
